@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Japanese Dictation Trainer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <nav>
+    <button data-view="decks" class="active">Decks</button>
+    <button data-view="ingest">+ Ingest</button>
+    <button data-view="review">Review Queue</button>
+  </nav>
+
+  <!-- decks list view -->
+  <div id="view-decks">
+    <h1>Decks</h1>
+    <div id="deck-list"></div>
+  </div>
+
+  <!-- deck detail view -->
+  <div id="view-deck-detail" class="hidden">
+    <div class="row" style="margin-bottom:16px">
+      <button class="secondary" id="btn-back-decks">← Back</button>
+      <button class="primary" id="btn-start-practice">Practice</button>
+    </div>
+    <h1 id="deck-detail-name"></h1>
+    <p class="deck-meta" id="deck-detail-meta"></p>
+    <div id="sentence-list" style="margin-top:16px"></div>
+  </div>
+
+  <!-- ingest view -->
+  <div id="view-ingest" class="hidden">
+    <h1>Ingest New Source</h1>
+    <div class="card ingest-form">
+      <div class="field">
+        <label>YouTube URL or local file path</label>
+        <input type="text" id="ingest-source" placeholder="https://youtube.com/watch?v=... or C:\path\to\file.mp4">
+      </div>
+      <div class="field">
+        <label>Deck name (optional)</label>
+        <input type="text" id="ingest-name" placeholder="Auto-detected from URL">
+      </div>
+      <button class="primary" id="btn-ingest">Start Ingest</button>
+    </div>
+
+    <div id="ingest-job-status" class="hidden" style="margin-top:16px">
+      <div class="card">
+        <div class="row" style="align-items:center">
+          <span id="job-status-label"></span>
+          <span id="job-status-badge" class="status-badge"></span>
+        </div>
+        <p id="job-error" class="muted" style="margin-top:8px"></p>
+        <div id="job-done-actions" class="hidden" style="margin-top:12px">
+          <button class="primary" id="btn-go-to-deck">Open Deck</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- practice view -->
+  <div id="view-practice" class="hidden">
+    <div class="row" style="margin-bottom:16px">
+      <button class="secondary" id="btn-back-deck">← Back to Deck</button>
+      <span class="sentence-index" id="practice-counter"></span>
+    </div>
+    <div class="progress-bar-wrap"><div class="progress-bar" id="practice-progress"></div></div>
+
+    <div id="practice-controls">
+      <button class="secondary" id="btn-replay">⟳ Replay</button>
+      <span class="muted" id="practice-loop-indicator">looping…</span>
+    </div>
+
+    <audio id="practice-audio" style="display:none"></audio>
+
+    <div id="practice-input-area">
+      <textarea id="practice-input" placeholder="Type what you hear…" rows="3"></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="primary" id="btn-submit-attempt">Submit</button>
+        <button class="secondary" id="btn-skip">Skip</button>
+      </div>
+    </div>
+
+    <div id="practice-result" class="hidden">
+      <p id="result-label" style="margin-bottom:8px"></p>
+      <div class="diff-box" id="diff-output"></div>
+      <div class="reference-box hidden" id="reference-output"></div>
+      <div class="row" style="margin-top:10px">
+        <button class="primary" id="btn-next">Next →</button>
+        <button class="secondary" id="btn-reveal">Reveal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- review view -->
+  <div id="view-review" class="hidden">
+    <h1>Review Queue</h1>
+    <p class="muted" style="margin-bottom:16px">Sentences due for review based on your SRS schedule.</p>
+    <div id="review-list"></div>
+    <p id="review-empty" class="hidden">No sentences due. Come back later!</p>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
