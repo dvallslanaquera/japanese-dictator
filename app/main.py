@@ -17,7 +17,6 @@ def _build_app(cfg: AppConfig, backend: TranscribeBackend) -> FastAPI:
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
         db.init(cfg.db_path)
-        # store on app state so routers can access via request.app.state
         app.state.cfg = cfg
         app.state.backend = backend
         yield

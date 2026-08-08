@@ -10,7 +10,6 @@ sentence_enders = "。!?！？"
 
 
 def get_audio(source, out_stem):
-    # url -> download audio next to the outputs so you can play it back
     if source.startswith(("http://", "https://")):
         subprocess.run(
             ["yt-dlp", "-x", "--audio-format", "wav", "--audio-quality", "0",
@@ -42,7 +41,6 @@ def transcribe(audio_path, model_size):
 
 
 def to_sentences(words):
-    # rebuild sentences from word stream, keeping the first word's start time
     sentences = []
     buf = ""
     start = None

@@ -21,7 +21,6 @@ def extract_audio(source: str, audio_dir: str) -> Path:
     wav_path = out_dir / f"{stem}.wav"
 
     if is_url(source):
-        # download to intermediate file, then convert
         raw_path = out_dir / f"{stem}_raw"
         _run([
             "yt-dlp",
@@ -30,7 +29,6 @@ def extract_audio(source: str, audio_dir: str) -> Path:
             "-o", str(raw_path) + ".%(ext)s",
             source,
         ])
-        # find what yt-dlp downloaded
         candidates = list(out_dir.glob(f"{stem}_raw.*"))
         if not candidates:
             raise RuntimeError(f"yt-dlp produced no output for {source}")

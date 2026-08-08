@@ -67,7 +67,6 @@ async def submit_attempt(req: AttemptRequest) -> AttemptResponse:
             (req.sentence_id, req.user_text, int(correct)),
         )
 
-        # update or insert review schedule
         sched = conn.execute(
             "SELECT interval_days, ease, repetitions FROM review_schedule WHERE sentence_id=?",
             (req.sentence_id,),

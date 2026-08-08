@@ -11,8 +11,8 @@ OpTag = Literal["equal", "insert", "delete", "replace"]
 @dataclass
 class DiffSpan:
     tag: OpTag
-    ref: str   # characters from reference
-    hyp: str   # characters from hypothesis
+    ref: str
+    hyp: str
 
 
 def character_diff(reference: str, hypothesis: str) -> list[DiffSpan]:

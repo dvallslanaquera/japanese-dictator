@@ -37,7 +37,6 @@ def test_japanese_diff():
     hyp = "今日はいい気です。"
     spans = character_diff(ref, hyp)
     assert not is_exact_match(ref, hyp)
-    # "天" should show as deleted or replaced
     deleted = "".join(s.ref for s in spans if s.tag in ("delete", "replace"))
     assert "天" in deleted
 
